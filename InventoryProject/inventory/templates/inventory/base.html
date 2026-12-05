@@ -5,10 +5,15 @@
     <title>{% block title %}Inventory{% endblock %}</title>
 </head>
 <body>
-    <nav style="margin: 1em 0; padding: 1em; border: 1px solid;">
-        <a href="{% url 'category_list' %}">Categories</a> |
-        <a href="{% url 'product_list' %}">Products</a>
+     {% if user.is_authenticated %}
+     <nav style="margin: 1em 0; padding: 1em; border: 1px solid;">
+         <a href="{% url 'category_list' %}">Categories</a> |
+         <a href="{% url 'product_list' %}">Products</a>
+         <a href="{% url 'logout' %}" style="margin-left: 3em;">logout</a>
     </nav>
+    {% else %}
+    <a href="{% url 'login' %}">login or signup</a>
+    {% endif %} 
     <br><br>
     {% if messages %}
     <ul>
@@ -17,9 +22,15 @@
             {% endfor %}
     </ul>
           {% endif %}
-    <main style="margin: 1em 0; padding: 1em; border: 1px solid;">
-      
-        {% block content %}{% endblock %}
-    </main>
+
+        <main style="margin: 1em 0; padding: 1em; border: 1px solid;">
+        {% if user.is_authenticated %}
+            {% block content %}{% endblock %}
+        
+        {% else %}
+            <p>you are not logged in</p>
+            <p><a href="{% url 'login' %}">login or signup</a></p>
+        {% endif %}
+        </main>
 </body>
 </html>

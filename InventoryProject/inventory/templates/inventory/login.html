@@ -1,3 +1,5 @@
+{% comment %} {% extends 'inventory/base.html' %} {% endcomment %}
+
 <h1>login now</h1>
 <style>
 h5{
@@ -10,13 +12,17 @@ h5{
     {{message}}
 </h5>
 {% endfor %}
-
-<form action='login' method='POST'>
-    {% csrf_token %}
-    <p>username</p>
-    <input type="text" name="username" />
-    <p>passowrd</p>
-    <input type="passowrd" name="password" /><br>
+        {% if user.is_authenticated %}
+            <p>You are already logged in.</p>
+            <address><a href="{% url 'category_list' %}">categories list</a></address>
+        {% else %}
+            <form action="{% url 'login' %}" method='POST'>
+                {% csrf_token %}
+                <p>username</p>
+                <input type="text" name="username" />
+                <p>password</p>
+    <input type="password" name="password" /><br>
     <input type='submit' />
 
 </form>
+{% endif %}

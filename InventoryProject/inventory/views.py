@@ -104,9 +104,14 @@ def login(request):
         
         if user is not None:
             auth.login(request, user)
-            return redirect('/')
+            return redirect('category_list')
         else:
             messages.info(request, 'invalid data')
             return redirect('login')
     else:
         return render(request, 'inventory/login.html')
+    
+    
+def logout(request):
+    auth.logout(request)
+    return redirect('/')
