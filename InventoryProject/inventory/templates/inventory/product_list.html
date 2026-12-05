@@ -1,5 +1,7 @@
 {% extends "inventory/base.html" %}
 {% block title %}Products{% endblock %}
+
+
 {% block content %}
 <h1>Products</h1>
 <p><a href="{% url 'product_create' %}">Create product</a></p>
@@ -40,7 +42,9 @@
       
         </tbody>
 </table>
+
 {% else %}
     <p>No products</p>
 {% endif %}
+
 {% endblock %}
