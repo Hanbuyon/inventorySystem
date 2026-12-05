@@ -1,0 +1,17 @@
+{% extends "inventory/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p>SKU: {{ product.sku }}</p>
+<p>Category: <a href="{% url 'category_detail' product.category.pk %}">{{ product.category.name }}</a></p>
+<p>Description: {{ product.description|default:"No description." }}</p>
+<p>Price: {{ product.price }}</p>
+<p>Stock: {{ product.stock_quantity }}</p>
+<p>
+        <a href="{% url 'product_update' product.pk %}">Update product</a> |
+        <a href="{% url 'product_delete' product.pk %}">Delete product</a>
+</p>
+<p><a href="{% url 'product_list' %}">Back to products</a></p>
+{% endblock %}

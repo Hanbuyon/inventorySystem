@@ -1,0 +1,46 @@
+{% extends "inventory/base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<p><a href="{% url 'product_create' %}">Create product</a></p>
+{% if products %}
+    <table style="border: 1px solid;">
+        <thead>
+            <tr>
+                <th style="padding: 0.4em; border: 1px solid;">product ID</th>
+                <th style="padding: 0.4em; border: 1px solid;">Name</th>
+                <th style="padding: 0.4em; border: 1px solid;">SKU</th>
+               <th style="padding: 0.4em; border: 1px solid;">Category</th>
+               <th style="padding: 0.4em; border: 1px solid;">Price</th>
+                <th style="padding: 0.4em; border: 1px solid;">Stock</th>
+                <th style="padding: 0.4em; border: 1px solid;">Actions</th>
+            </tr>
+        </thead>
+
+
+
+
+        <tbody>
+            {% for product in products %}
+                
+            <tr>
+                <td style="padding: 0.4em; border: 1px solid;">{{ product.pk }}</td>
+                    <td style="padding: 0.4em; border: 1px solid;"><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></td>
+                    <td style="padding: 0.4em; border: 1px solid;">{{ product.sku }}</td>
+                    <td style="padding: 0.4em; border: 1px solid;"><a href="{% url 'category_detail' product.category.pk %}">{{ product.category.name }}</a></td>
+                    <td style="padding: 0.4em; border: 1px solid;">{{ product.price }}</td>
+                    <td style="padding: 0.4em; border: 1px solid;">{{ product.stock_quantity }}</td>
+                    <td style="padding: 0.4em; border: 1px solid;">
+                        <a href="{% url 'product_update' product.pk %}">Update</a> |
+                        <a href="{% url 'product_delete' product.pk %}">Delete</a>
+                    </td>
+                </tr>
+            
+                {% endfor %}
+      
+        </tbody>
+</table>
+{% else %}
+    <p>No products</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "inventory/base.html" %}
+{% block title %}
+{% if category %}
+ Update category
+ {% else %}Create category
+ {% endif %}
+ 
+ {% endblock %}
+
+
+
+ {% block content %}
+<h1>{% if category %}Update category
+    {% else %}Create category
+    {% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="{% url 'category_list' %}">Cancel</a></p>
+{% endblock %}
+
+

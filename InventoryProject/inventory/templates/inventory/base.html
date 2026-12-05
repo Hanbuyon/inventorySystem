@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Inventory{% endblock %}</title>
+</head>
+<body>
+    <nav style="margin: 1em 0; padding: 1em; border: 1px solid;">
+        <a href="{% url 'category_list' %}">Categories</a> |
+        <a href="{% url 'product_list' %}">Products</a>
+    </nav>
+    <br><br>
+    {% if messages %}
+    <ul>
+    {% for message in messages %}
+     <li>{{ message }}</li>
+            {% endfor %}
+    </ul>
+          {% endif %}
+    <main style="margin: 1em 0; padding: 1em; border: 1px solid;">
+      
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

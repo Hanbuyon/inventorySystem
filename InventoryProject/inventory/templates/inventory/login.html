@@ -1,0 +1,22 @@
+<h1>login now</h1>
+<style>
+h5{
+    color: red;
+}
+</style>
+
+{% for message in messages %}
+<h5>
+    {{message}}
+</h5>
+{% endfor %}
+
+<form action='login' method='POST'>
+    {% csrf_token %}
+    <p>username</p>
+    <input type="text" name="username" />
+    <p>passowrd</p>
+    <input type="passowrd" name="password" /><br>
+    <input type='submit' />
+
+</form>

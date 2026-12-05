@@ -1,0 +1,25 @@
+{% extends "inventory/base.html" %}
+
+
+{% block title %}Categories{% endblock %}
+
+
+{% block content %}
+<h1>Categories</h1>
+<p><a href="{% url 'category_create' %}">Create category</a></p>
+
+{% if categories %}
+    <ul>
+    {% for category in categories %}
+        <li>
+            <a href="{% url 'category_detail' category.pk %}">{{ category.name }}</a> {{ category.products.count }} products
+                --- <a href="{% url 'category_update' category.pk %}">Update</a>
+                 <a href="{% url 'category_delete' category.pk %}">Delete</a>
+            </li>
+    {% endfor %}
+</ul>
+
+{% else %}
+    <p>No categories</p>
+{% endif %}
+{% endblock %}
