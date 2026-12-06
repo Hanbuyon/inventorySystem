@@ -1,0 +1,31 @@
+{% extends "inventory/base.html" %}
+{% block title %}Sales{% endblock %}
+
+{% block content %}
+<h1>Sales</h1>
+<p><a href="{% url 'sale_create' %}">Create sale</a></p>
+{% if sales %}
+    <table style="border: 1px solid;">
+        <thead>
+            <tr>
+                <th style="padding: 0.4em; border: 1px solid;">Sale ID</th>
+                <th style="padding: 0.4em; border: 1px solid;">Customer</th>
+                <th style="padding: 0.4em; border: 1px solid;">Date</th>
+                <th style="padding: 0.4em; border: 1px solid;">Items</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for sale in sales %}
+            <tr>
+                <td style="padding: 0.4em; border: 1px solid;"><a href="{% url 'sale_detail' sale.pk %}">{{ sale.pk }}</a></td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ sale.customer_name }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ sale.sale_date }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ sale.sales_items.count }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No sales</p>
+{% endif %}
+{% endblock %}

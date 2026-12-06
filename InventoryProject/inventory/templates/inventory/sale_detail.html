@@ -1,0 +1,46 @@
+{% extends "inventory/base.html" %}
+{% block title %}Sale {{ sale.pk }}{% endblock %}
+
+{% block content %}
+<h1>Sale {{ sale.pk }}</h1>
+<p>Customer: {{ sale.customer_name }}</p>
+<p>Date: {{ sale.sale_date }}</p>
+<p>Notes: {{ sale.notes|default:"No notes." }}</p>
+<p>
+    <a href="{% url 'sale_update' sale.pk %}">Update sale</a> |
+    <a href="{% url 'sale_delete' sale.pk %}">Delete sale</a>
+</p>
+<h2>Items</h2>
+<p><a href="{% url 'sales_item_create' sale.pk %}">Add item</a></p>
+{% if sales_items %}
+    <table style="border: 1px solid;">
+        <thead>
+            <tr>
+                <th style="padding: 0.4em; border: 1px solid;">Product</th>
+                <th style="padding: 0.4em; border: 1px solid;">Quantity</th>
+                <th style="padding: 0.4em; border: 1px solid;">Unit price</th>
+                <th style="padding: 0.4em; border: 1px solid;">Subtotal</th>
+                <th style="padding: 0.4em; border: 1px solid;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in sales_items %}
+            <tr>
+                <td style="padding: 0.4em; border: 1px solid;">{{ item.product|default:"Deleted product" }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ item.quantity }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ item.unit_price }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ item.subtotall }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">
+                    <a href="{% url 'sales_item_update' item.pk %}">Update</a> |
+                    <a href="{% url 'sales_item_delete' item.pk %}">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p>Total: {{ total }}</p>
+{% else %}
+    <p>No items in this sale.</p>
+{% endif %}
+<p><a href="{% url 'sale_list' %}">Back to sales</a></p>
+{% endblock %}

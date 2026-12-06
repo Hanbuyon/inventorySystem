@@ -8,7 +8,8 @@
      {% if user.is_authenticated %}
      <nav style="margin: 1em 0; padding: 1em; border: 1px solid;">
          <a href="{% url 'category_list' %}">Categories</a> |
-         <a href="{% url 'product_list' %}">Products</a>
+         <a href="{% url 'product_list' %}">Products</a> |
+         <a href="{% url 'sale_list' %}">Sales</a>
          <a href="{% url 'logout' %}" style="margin-left: 3em;">logout</a>
     </nav>
     {% else %}

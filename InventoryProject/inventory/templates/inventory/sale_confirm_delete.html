@@ -1,0 +1,12 @@
+{% extends "inventory/base.html" %}
+{% block title %}Delete sale{% endblock %}
+
+{% block content %}
+<h1>Delete sale {{ sale.pk }}?</h1>
+<p>This will delete the sale record.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete sale</button>
+</form>
+<p><a href="{% url 'sale_detail' sale.pk %}">Cancel</a></p>
+{% endblock %}

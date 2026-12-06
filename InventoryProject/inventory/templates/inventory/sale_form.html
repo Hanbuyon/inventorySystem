@@ -1,0 +1,12 @@
+{% extends "inventory/base.html" %}
+{% block title %}{% if sale %}Update sale{% else %}Create sale{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if sale %}Update sale{% else %}Create sale{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Save</button>
+</form>
+<p><a href="{% if sale %}{% url 'sale_detail' sale.pk %}{% else %}{% url 'sale_list' %}{% endif %}">Cancel</a></p>
+{% endblock %}
