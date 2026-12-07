@@ -1,6 +1,6 @@
 {% comment %} {% extends "inventory/base.html" %} {% endcomment %}
 
-<main style="margin: 1em 0; padding: 1em; border: 1px solid;">
+<main style="display: grid; place-items: center; margin: 1em 10em; padding: 1em; border: 1px solid;">
 
 <h1>Sale id : {{ sale.pk }}</h1>
 <p>Customer: {{ sale.customer_name }}</p>
@@ -32,5 +32,5 @@
 {% else %}
     <p>No items in this sale.</p>
 {% endif %}
-<p><a href="{% url 'sale_list' %}">Back to sales</a></p>
+<p><a href="{% url 'sale_list' %}">S A L E S</a></p>
 </main>
