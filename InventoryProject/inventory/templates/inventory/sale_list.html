@@ -12,15 +12,17 @@
                 <th style="padding: 0.4em; border: 1px solid;">Customer</th>
                 <th style="padding: 0.4em; border: 1px solid;">Date</th>
                 <th style="padding: 0.4em; border: 1px solid;">Items</th>
+                <th style="padding: 0.4em; border: 1px solid;">Action</th>
             </tr>
         </thead>
         <tbody>
         {% for sale in sales %}
             <tr>
-                <td style="padding: 0.4em; border: 1px solid;"><a href="{% url 'sale_detail' sale.pk %}">{{ sale.pk }}</a></td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ sale.pk }}</a></td>
                 <td style="padding: 0.4em; border: 1px solid;">{{ sale.customer_name }}</td>
                 <td style="padding: 0.4em; border: 1px solid;">{{ sale.sale_date }}</td>
                 <td style="padding: 0.4em; border: 1px solid;">{{ sale.sales_items.count }}</td>
+                <td style="padding: 0.4em; border: 1px solid;"><a href="{% url 'sale_detail' sale.pk %}">Update Sales</a>  |  <a href="{% url 'invoice' sale.pk %}">Invoice</a></td>
             </tr>
         {% endfor %}
         </tbody>

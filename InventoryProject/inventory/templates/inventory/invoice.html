@@ -1,0 +1,36 @@
+{% comment %} {% extends "inventory/base.html" %} {% endcomment %}
+
+<main style="margin: 1em 0; padding: 1em; border: 1px solid;">
+
+<h1>Sale id : {{ sale.pk }}</h1>
+<p>Customer: {{ sale.customer_name }}</p>
+<p>Date: {{ sale.sale_date }}</p>
+<p>Notes: {{ sale.notes|default:"No notes." }}</p>
+<h2>Items</h2>
+{% if sales_items %}
+    <table style="border: 1px solid;">
+        <thead>
+            <tr>
+                <th style="padding: 0.4em; border: 1px solid;">Product</th>
+                <th style="padding: 0.4em; border: 1px solid;">Quantity</th>
+                <th style="padding: 0.4em; border: 1px solid;">Unit price</th>
+                <th style="padding: 0.4em; border: 1px solid;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in sales_items %}
+            <tr>
+                <td style="padding: 0.4em; border: 1px solid;">{{ item.product|default:"Deleted product" }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ item.quantity }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ item.unit_price }}</td>
+                <td style="padding: 0.4em; border: 1px solid;">{{ item.subtotall }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p>Total: {{ total }}</p>
+{% else %}
+    <p>No items in this sale.</p>
+{% endif %}
+<p><a href="{% url 'sale_list' %}">Back to sales</a></p>
+</main>

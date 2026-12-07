@@ -12,6 +12,14 @@ def index(request):
     return redirect('category_list')
 
 
+def dashboard(request):
+    cats = Category.objects.all()
+    prods = Product.objects.all()
+    sales = Sale.objects.all()
+    low_stock = Product.objects.filter(stock_quantity__lt=5)
+    return render(request, 'inventory/dashboard.html',{'categories': cats, 'products': prods, 'sales': sales, 'lowstock': low_stock})
+    
+
 def category_list(request):
     cats = Category.objects.order_by('name')
     return render(request, 'inventory/category_list.html',{'categories': cats,})
@@ -101,12 +109,12 @@ def sale_list(request):
 
 def sale_detail(request, pk):
     sale = get_object_or_404(Sale, pk=pk)
-    return render(request, 'inventory/sale_detail.html', {
-        'sale': sale,
-        'sales_items': sale.sales_items.select_related('product').order_by('pk'),
-        'total': sum(item.subtotall for item in sale.sales_items.all()),
-    })
+    return render(request, 'inventory/sale_detail.html', {'sale': sale, 'sales_items': sale.sales_items.select_related('product').order_by('pk'), 'total': sum(item.subtotall for item in sale.sales_items.all()),})
 
+
+def invoice(request, pk):
+    sale = get_object_or_404(Sale, pk=pk)
+    return render(request, 'inventory/invoice.html', {'sale': sale, 'sales_items': sale.sales_items.select_related('product').order_by('pk'), 'total': sum(item.subtotall for item in sale.sales_items.all()),})
 
 def sale_create(request):
     form = SaleForm(request.POST if request.method == 'POST' else None)
@@ -156,11 +164,7 @@ def sales_item_update(request, pk):
             form.add_error(None, error)
         else:
             return redirect('sale_detail', pk=sales_item.sale_id)
-    return render(request, 'inventory/sales_item_form.html', {
-        'form': form,
-        'sale': sales_item.sale,
-        'sales_item': sales_item,
-    })
+    return render(request, 'inventory/sales_item_form.html', {'form': form,'sale': sales_item.sale,'sales_item': sales_item,})
 
 
 def sales_item_delete(request, pk):

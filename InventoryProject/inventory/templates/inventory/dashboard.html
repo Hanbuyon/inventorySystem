@@ -1,0 +1,66 @@
+{% extends "inventory/base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock title %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<table style="border: 1px solid;">
+    <thead>
+        <th style="padding: 0.4em; border: 1px solid;">Total Categories</th>
+        <th style="padding: 0.4em; border: 1px solid;">Total Products</th>
+        <th style="padding: 0.4em; border: 1px solid;">Total Sales</th>
+    </thead>
+    <br>
+    <tbody>
+        <tr style="padding: 0.4em; border: 1px solid;"> 
+            <td style="border: 1px solid;"><a href="{% url 'category_list' %}"> {{ categories.count }}</a></td>
+            <td style="border: 1px solid;"><a href="{% url 'product_list' %}">{{ products.count }}</a></td>
+            <td style="border: 1px solid;"><a href="{% url 'sale_list' %}">{{ sales.count }}</a></td>
+        </tr>
+    </tbody>
+</table>
+
+<br><br><br>
+
+<h1>Low Stock</h1>
+
+{% if lowstock %}
+<table style="border: 1px solid;">
+        <thead>
+            <tr>
+                <th style="padding: 0.4em; border: 1px solid;">product ID</th>
+                <th style="padding: 0.4em; border: 1px solid;">Name</th>
+                <th style="padding: 0.4em; border: 1px solid;">SKU</th>
+               <th style="padding: 0.4em; border: 1px solid;">Category</th>
+               <th style="padding: 0.4em; border: 1px solid;">Price</th>
+                <th style="padding: 0.4em; border: 1px solid;">Stock</th>
+                <th style="padding: 0.4em; border: 1px solid;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in lowstock %}
+                
+            <tr>
+                <td style="padding: 0.4em; border: 1px solid;">{{ product.pk }}</td>
+                    <td style="padding: 0.4em; border: 1px solid;"><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></td>
+                    <td style="padding: 0.4em; border: 1px solid;">{{ product.sku }}</td>
+                    <td style="padding: 0.4em; border: 1px solid;"><a href="{% url 'category_detail' product.category.pk %}">{{ product.category.name }}</a></td>
+                    <td style="padding: 0.4em; border: 1px solid;">{{ product.price }}</td>
+                    <td style="padding: 0.4em; border: 1px solid;">{{ product.stock_quantity }}</td>
+                    <td style="padding: 0.4em; border: 1px solid;">
+                        <a href="{% url 'product_update' product.pk %}">Update</a> |
+                        <a href="{% url 'product_delete' product.pk %}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+        </tbody>
+</table>
+{% else %}
+<h2>No Low stock</h2>
+{% endif %}
+
+{% endblock content %}
